@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Эко детектив | Зерттеушілік қабілетті дамыту | Педагогикалық идея</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 10% 30%, #d4e8c2, #b6d7a8);
+      color: #1e3a2f;
+      line-height: 1.5;
+      padding: 1.8rem 1rem;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* анимациялар */
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate {
+      animation: fadeSlideUp 0.6s ease forwards;
+    }
+
+    /* header */
+    .hero {
+      background: linear-gradient(135deg, #1f543b, #2b6e3c);
+      border-radius: 3rem;
+      padding: 2rem 2rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 25px 35px -12px rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,245,200,0.6);
+      transition: all 0.3s;
+    }
+
+    .hero h1 {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: #fef9e0;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      text-shadow: 2px 2px 0 #1f543b;
+    }
+
+    .hero h1 i {
+      font-size: 2.7rem;
+      background: #f7c55e;
+      padding: 0.6rem;
+      border-radius: 60%;
+      color: #2c5a2a;
+      box-shadow: 0 6px 0 #a5671a;
+    }
+
+    .keyword-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 1.2rem;
+    }
+
+    .keyword {
+      background: rgba(255, 250, 210, 0.9);
+      color: #2a6b2f;
+      padding: 0.4rem 1.2rem;
+      border-radius: 60px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      backdrop-filter: blur(2px);
+      transition: 0.2s;
+    }
+
+    .keyword i {
+      margin-right: 6px;
+    }
+
+    /* сетка */
+    .two-columns {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 950px) {
+      .two-columns {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .hero h1 {
+        font-size: 1.6rem;
+      }
+    }
+
+    /* карточки */
+    .card {
+      background: rgba(255, 253, 240, 0.96);
+      border-radius: 2rem;
+      padding: 1.8rem;
+      box-shadow: 0 20px 30px -12px rgba(0, 32, 0, 0.25);
+      border: 1px solid rgba(180, 210, 130, 0.7);
+      transition: transform 0.2s ease, box-shadow 0.3s;
+      height: 100%;
+      backdrop-filter: blur(1px);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 28px 38px -12px rgba(0, 0, 0, 0.3);
+    }
+
+    .card-title {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.7rem;
+      font-weight: 800;
+      border-left: 10px solid #ffb347;
+      padding-left: 1rem;
+      margin-bottom: 1.3rem;
+      color: #1d4d1d;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .badge-icon {
+      background: #dcedbc;
+      border-radius: 60px;
+      padding: 0.3rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #2c6e2c;
+    }
+
+    .stats-grid {
+      display: flex;
+      gap: 1rem;
+      margin: 1rem 0;
+      flex-wrap: wrap;
+    }
+    .stat-card {
+      background: linear-gradient(145deg, #eef5e4, #d9e8ca);
+      border-radius: 1.5rem;
+      padding: 0.8rem 1rem;
+      flex: 1;
+      text-align: center;
+      font-weight: bold;
+      box-shadow: inset 0 1px 2px #fff8, 0 5px 10px rgba(0,0,0,0.05);
+    }
+
+    /* детектив аймағы */
+    .investigation-box {
+      background: #fffef2;
+      border-radius: 1.8rem;
+      margin-top: 1rem;
+      padding: 1.2rem;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+      border-left: 6px solid #7cb342;
+    }
+
+    .plant-pair {
+      display: flex;
+      justify-content: space-around;
+      gap: 1.5rem;
+      margin-bottom: 1.8rem;
+      flex-wrap: wrap;
+    }
+
+    .plant-card {
+      background: linear-gradient(125deg, #fef7e0, #fff4e0);
+      border-radius: 2rem;
+      padding: 1rem;
+      text-align: center;
+      width: 180px;
+      box-shadow: 0 8px 0 #cbae7a;
+    }
+
+    .step-buttons {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin: 1.8rem 0 1rem;
+    }
+
+    .btn {
+      border: none;
+      padding: 0.6rem 1.3rem;
+      border-radius: 2rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: 0.2s;
+      background: #eef2e4;
+      color: #2a5727;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .btn-primary {
+      background: #4f9e4a;
+      color: white;
+      box-shadow: 0 5px 0 #2a6230;
+    }
+
+    .btn-primary:hover {
+      background: #3a7c36;
+      transform: translateY(-2px);
+    }
+
+    .step-content {
+      background: #fafcf0;
+      border-radius: 1.5rem;
+      padding: 1.3rem;
+      margin-top: 0.5rem;
+      transition: all 0.3s;
+    }
+
+    .obs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .obs-table th, .obs-table td {
+      border: 1px solid #bdd6a4;
+      padding: 10px;
+      vertical-align: top;
+    }
+
+    .obs-table th {
+      background: #dbe8ce;
+      font-weight: 800;
+    }
+
+    .feedback {
+      background: #eaf5e2;
+      border-radius: 1.2rem;
+      padding: 0.8rem;
+      margin-top: 1rem;
+      font-weight: 500;
+      border-left: 6px solid #69a84b;
+    }
+
+    .progress-bar-bg {
+      background: #cfe2c4;
+      border-radius: 1rem;
+      height: 1.2rem;
+      width: 100%;
+      margin: 0.6rem 0;
+    }
+    .progress-fill {
+      background: #3c9e3c;
+      width: 85%;
+      height: 1.2rem;
+      border-radius: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 8px;
+      color: white;
+      font-size: 0.7rem;
+      font-weight: bold;
+    }
+
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 0.8rem;
+      background: #2b5930b3;
+      border-radius: 2rem;
+      padding: 1rem;
+      color: #faf7e1;
+    }
+    .flex-icon {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .timeline-badge {
+      background: #f7d45e;
+      border-radius: 50px;
+      padding: 0.2rem 0.7rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="hero animate">
+    <h1>
+      <i class="fas fa-paw"></i> 
+      Эко детектив әдісі – зерттеушілік қабілетті дамыту
+    </h1>
+    <div class="keyword-cloud">
+      <span class="keyword"><i class="fas fa-flask"></i> ғылыми сауаттылық</span>
+      <span class="keyword"><i class="fas fa-search"></i> зерттеушілік қабілет</span>
+      <span class="keyword"><i class="fas fa-leaf"></i> экологиялық тәрбие</span>
+      <span class="keyword"><i class="fas fa-brain"></i> сыни ойлау</span>
+      <span class="keyword"><i class="fas fa-chart-line"></i> PISA</span>
+      <span class="keyword"><i class="fas fa-clipboard"></i> функционалдық сауаттылық</span>
+    </div>
+  </div>
+
+  <div class="two-columns">
+    <!-- СОЛ ЖАҚ: теория, әдістеме, статистика -->
+    <div class="card animate">
+      <div class="card-title">
+        <i class="fas fa-graduation-cap" style="color:#f5a623;"></i> 
+        Педагогикалық негіз & жаңашылдық
+      </div>
+      <p><i class="fas fa-check-circle" style="color:#3f8a3f;"></i> <strong>Өзектілігі:</strong> ҚР МЖМБС және PISA зерттеулері ғылыми сауаттылықты, бақылау, талдау, қорытынды жасау дағдыларын талап етеді. «Эко детектив» әдісі – оқушыларды нақты мәселелерді дәлелдер арқылы шешуге баулиды.</p>
+      <div class="investigation-box">
+        <i class="fas fa-lightbulb" style="color:#e67e22;"></i> <strong>Жаңашылдық:</strong> Дәстүрлі сабақтан өзгеше – оқушылар «экологиялық детектив» рөлінде айғақтар жинап, эко-жұмбақты шешеді. Зерттеу сюжеті балалардың қызығушылығын арттырады.
+      </div>
+      <h4 style="margin-top: 1.2rem;"><i class="fas fa-chalkboard-user"></i> Әдістемелік негізділік</h4>
+      <p>📘 <strong>Зерттеу әдісі</strong> (Дж.Дьюи, Брунер): оқушы болжам ұсынады, деректерді талдап, қорытынды шығарады.<br>
+      🔍 <strong>Бақылау әдісі</strong> (Выготский): жүйелі бақылау, «Эко детектив күнделігі» толтыру.</p>
+      <div class="stats-grid">
+        <div class="stat-card"><i class="fas fa-chart-simple"></i> <br> <span style="font-size:1.6rem;">45% → 85%</span><br>зерттеушілік дағды</div>
+        <div class="stat-card"><i class="fas fa-user-graduate"></i> <br> <span style="font-size:1.6rem;">+40%</span><br>танымдық белсенділік</div>
+      </div>
+      <div class="progress-bar-bg"><div class="progress-fill" style="width:85%">85%</div></div>
+      <p><i class="fas fa-chart-line"></i> <strong>Тиімділік бағалау:</strong> Оқушылардың дәлелдер негізінде қорытынды жасау деңгейі 45%-дан 85%-ға дейін өсті. Ғылыми сауаттылық компоненттері (сұрақ қою, болжам, дәлелдеу) қалыптасты.</p>
+      
+      <div style="background: #e9f3df; border-radius: 1.3rem; padding: 1rem; margin-top: 1rem;">
+        <i class="fas fa-quote-left"></i> <strong>Ғалымдар пікірі:</strong> «Оқушы білімді дайын күйінде алмай, өз тәжірибесі арқылы меңгергенде танымдық белсенділік артады» (Дж. Дьюи). Эко детектив әдісі осы қағидатты толық жүзеге асырады.
+      </div>
+    </div>
+
+    <!-- ОҢ ЖАҚ: ИНТЕРАКТИВТІ ЭКО ДЕТЕКТИВ ТЕРГЕУІ -->
+    <div class="card animate">
+      <div class="card-title">
+        <i class="fas fa-magnifying-glass"></i> 
+        Эко детектив тергеуі
+        <span class="badge-icon"><i class="fas fa-clipboard"></i> 3-сынып / жаратылыстану</span>
+      </div>
+      <p><strong>🔎 Эко-жұмбақ:</strong> Сыныпта екі бірдей өсімдік отырғызылған. Бірі жасыл, күшті, екіншісі сарғайған, өсуі баяу. Неліктен? Сіз – эко детектив, тергеу жүргізіңіз!</p>
+      
+      <div class="plant-pair">
+        <div class="plant-card">
+          <div class="plant-icon"><i class="fas fa-seedling fa-3x" style="color:#3c9e3c;"></i></div>
+          <h4>Өсімдік №1</h4>
+          <p><i class="fas fa-check-circle" style="color:#2e7d32;"></i> Күшті, жасыл жапырақ</p>
+          <small>биіктігі 24 см</small>
+        </div>
+        <div class="plant-card">
+          <div class="plant-icon"><i class="fas fa-leaf fa-3x" style="color:#bc9a6c;"></i></div>
+          <h4>Өсімдік №2</h4>
+          <p><i class="fas fa-exclamation-triangle" style="color:#d9534f;"></i> Солыңқы, сарғыш</p>
+          <small>биіктігі 12 см</small>
+        </div>
+      </div>
+
+      <div class="step-buttons">
+        <button class="btn btn-primary" id="step1Btn"><i class="fas fa-eye"></i> 1. Бақылау</button>
+        <button class="btn btn-primary" id="step2Btn"><i class="fas fa-brain"></i> 2. Болжам</button>
+        <button class="btn btn-primary" id="step3Btn"><i class="fas fa-database"></i> 3. Дәлелдер</button>
+        <button class="btn btn-primary" id="step4Btn"><i class="fas fa-clipboard-list"></i> 4. Қорытынды</button>
+      </div>
+
+      <div id="stepDynamicContent" class="step-content">
+        <div id="stepDisplay">
+          <i class="fas fa-binoculars"></i> <strong>1-қадам: Бақылау – детективтік дәлелдер</strong>
+          <table class="obs-table">
+            <thead><tr><th>Бақылау нысаны</th><th>Өсімдік №1</th><th>Өсімдік №2</th></tr></thead>
+            <tbody>
+              <tr><td>🌿 Жапырақ түсі</td><td>Ашық жасыл, серпімді</td><td>Сарғыш, күлгін дақтар</td></tr>
+              <tr><td>📏 Биіктігі</td><td>24 см (биік)</td><td>12 см (кішкентай)</td></tr>
+              <tr><td>💧 Топырақ ылғалдылығы</td><td>ылғалды, қоңыр</td><td>құрғақ, жарылған</td></tr>
+              <tr><td>☀️ Жарық мөлшері</td><td>терезе жаны – көп жарық</td><td>бөлме іші, көлеңке</td></tr>
+            </tbody>
+          </table>
+          <div class="feedback"><i class="fas fa-search"></i> <strong>Айғақтар:</strong> №2 өсімдікте ылғал жетіспеушілігі және жарық тапшылығы анықталды.</div>
+        </div>
+      </div>
+      <div id="extraFeedback"></div>
+      
+      <!-- Қосымша кеңес -->
+      <div class="feedback" style="margin-top: 1rem; background: #fcf8e8;">
+        <i class="fas fa-gavel"></i> <strong>Эко детектив ережесі:</strong> Әрбір дәлел – айғақ, әрбір бақылау – тергеу құралы. Қорытынды жасау үшін кемінде үш дәлел қажет!
+      </div>
+    </div>
+  </div>
+
+  <!-- ТӨМЕНГІ ҚОСЫМША ИНФОБЛОКТАР -->
+  <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 2rem;">
+    <div class="card" style="flex: 1.2;">
+      <div class="card-title"><i class="fas fa-clipboard-list"></i> Сабақ жоспарынан үзінді (3-сынып)</div>
+      <p><i class="fas fa-bullseye"></i> <strong>Мақсаты:</strong> өсімдік өсуіне қажетті жағдайларды зерттеу, бақылау нәтижелерін талдап, дәлелдер негізінде қорытынды жасау.</p>
+      <p>📌 <strong>Құндылықтар:</strong> табиғатқа қамқорлық, жауапкершілік, зерттеушілік мәдениет.</p>
+      <p><i class="fas fa-tasks"></i> <strong>Кезеңдер:</strong> Ұйымдастыру → бақылау («алғашқы айғақ») → болжам → дәлелдерді талдау → тергеу есебі → кері байланыс.</p>
+      <div class="badge-icon" style="background:#cbe5b0;"><i class="fas fa-users"></i> Топтық жұмыс, «Эко детектив күнделігі»</div>
+    </div>
+    <div class="card" style="flex: 0.9;">
+      <div class="card-title"><i class="fas fa-chart-simple"></i> Дамыған дағдылар</div>
+      <ul style="list-style-type: none; padding-left: 0;">
+        <li><i class="fas fa-check-circle" style="color:#4caf50;"></i> Бақылау жүргізу</li>
+        <li><i class="fas fa-check-circle" style="color:#4caf50;"></i> Зерттеу сұрағын құрастыру</li>
+        <li><i class="fas fa-check-circle" style="color:#4caf50;"></i> Болжам жасау және тексеру</li>
+        <li><i class="fas fa-check-circle" style="color:#4caf50;"></i> Деректерді кестеге түсіру</li>
+        <li><i class="fas fa-check-circle" style="color:#4caf50;"></i> Себеп-салдар байланысын анықтау</li>
+        <li><i class="fas fa-check-circle" style="color:#4caf50;"></i> Ғылыми қорытындыны қорғау</li>
+        <li><i class="fas fa-check-circle" style="color:#4caf50;"></i> Экологиялық мәдениет</li>
+      </ul>
+      <div class="progress-bar-bg mt-2"><div class="progress-fill" style="width:88%">зерттеушілік өсім 88%</div></div>
+    </div>
+    <div class="card" style="flex: 0.9;">
+      <div class="card-title"><i class="fas fa-seedling"></i> Экологиялық тәрбие</div>
+      <p>«Эко детектив» арқылы оқушылар табиғатты қорғауға жауапкершілікпен қарауды үйренеді. Зерттеу нәтижесінде олар «Қоршаған ортаны қалай қорғаймын?» деген сұраққа ұсыныстар береді.</p>
+      <div class="feedback"><i class="fas fa-recycle"></i> <strong>Нәтиже:</strong> оқушылардың 89%-ы экологиялық мәселелерді шешуге дайын екенін көрсетті.</div>
+    </div>
+  </div>
+  <footer>
+    <i class="fas fa-tree"></i> Педагогикалық идея: «Эко детектив» – зерттеу әдісі және бақылау әдісі интеграциясы | PISA ғылыми сауаттылық | Қазақстан Республикасы Білім беру стандарты
+  </footer>
+</div>
+
+<script>
+  // шаблон интерактивті қадамдары
+  const stepDisplayDiv = document.getElementById('stepDisplay');
+  const extraDiv = document.getElementById('extraFeedback');
+  let selectedHypothesis = null;
+
+  function renderStep(step) {
+    extraDiv.innerHTML = '';
+    if (step === 1) {
+      stepDisplayDiv.innerHTML = `
+        <i class="fas fa-binoculars"></i> <strong>🔍 1-қадам: Бақылау – «Эко детективтің алғашқы айғағы»</strong>
+        <p>Төмендегі кесте нақты бақылау нәтижелері. Мұқият салыстырыңыз.</p>
+        <table class="obs-table">
+          <thead><tr><th>Бақылау нысаны</th><th>Өсімдік №1</th><th>Өсімдік №2</th></tr></thead>
+          <tbody>
+            <tr><td>🌿 Жапырақ түсі</td><td>Ашық жасыл, жылтыр</td><td>Сарғыш, күлгін дақтар</td></tr>
+            <tr><td>📏 Биіктігі</td><td>24 см (биік)</td><td>12 см (кішкентай)</td></tr>
+            <tr><td>💧 Топырақ ылғалдылығы</td><td>ылғалды, қоңыр</td><td>құрғақ, жарылған</td></tr>
+            <tr><td>☀️ Жарық мөлшері</td><td>күн сәулесі түседі (терезе жаны)</td><td>көлеңке, жарық аз</td></tr>
+          </tbody>
+        </table>
+        <div class="feedback"><i class="fas fa-clipboard"></i> <strong>Детективтік жазба:</strong> №2 өсімдікте ылғал тапшылығы және жарық жетіспеушілігі анық. Бұл басты айғақтар.</div>
+      `;
+    } 
+    else if (step === 2) {
+      stepDisplayDiv.innerHTML = `
+        <i class="fas fa-brain"></i> <strong>2-қадам: Болжам (гипотеза) – «Менің ойымша, себебі...»</strong>
+        <div class="radio-group" id="hypothesisGroup" style="display:flex; flex-direction:column; gap:0.8rem; background:#f4f9ef; padding:1rem; border-radius:1.5rem;">
+          <label><input type="radio" name="hypo" value="light"> ☀️ Тек жарық жетіспейді.</label>
+          <label><input type="radio" name="hypo" value="water"> 💧 Тек су жетіспейді.</label>
+          <label><input type="radio" name="hypo" value="both"> 🌟💧 <strong>Жарық та, су да жетіспейді (екеуі де қажет)</strong></label>
+          <label><input type="radio" name="hypo" value="soil"> 🪴 Топырақ құнарсыз.</label>
+        </div>
+        <button id="saveHypothesisBtn" class="btn btn-outline" style="margin-top: 12px;"><i class="fas fa-save"></i> Болжамды растау</button>
+        <div id="hypoFeedback" style="margin-top: 10px;"></div>
+      `;
+      const saveBtn = document.getElementById('saveHypothesisBtn');
+      if (saveBtn) {
+        saveBtn.addEventListener('click', () => {
+          const selected = document.querySelector('input[name="hypo"]:checked');
+          const fb = document.getElementById('hypoFeedback');
+          if (selected) {
+            selectedHypothesis = selected.value;
+            if (selectedHypothesis === 'both') {
+              fb.innerHTML = '<div class="feedback"><i class="fas fa-check-circle"></i> Керемет! Болжамыңыз дәлелдерге сәйкес. Нағыз эко детектив!</div>';
+            } else if (selectedHypothesis === 'light') {
+              fb.innerHTML = '<div class="feedback"><i class="fas fa-lightbulb"></i> Жарық маңызды, бірақ бақылау бойынша топырақ құрғақ. Су да жетіспейді. Қайта қарастырыңыз.</div>';
+            } else if (selectedHypothesis === 'water') {
+              fb.innerHTML = '<div class="feedback"><i class="fas fa-tint"></i> Судың рөлі зор, бірақ екінші өсімдік көлеңкеде. Жарық та жеткіліксіз. Екеуін бірге қараңыз.</div>';
+            } else {
+              fb.innerHTML = '<div class="feedback"><i class="fas fa-seedling"></i> Топырақ маңызды, бірақ негізгі себептер: жарық пен су жетіспеушілігі. Дәлелдерді тексеріңіз.</div>';
+            }
+          } else {
+            fb.innerHTML = '<div class="feedback" style="background:#ffe0b5;">🔎 Алдымен болжамыңызды таңдаңыз!</div>';
+          }
+        });
+      }
+    } 
+    else if (step === 3) {
+      stepDisplayDiv.innerHTML = `
+        <i class="fas fa-database"></i> <strong>3-қадам: Дәлелдерді талдау – «Айғақтар мен құжаттар»</strong>
+        <ul class="clue-list" style="list-style:none; padding-left:0;">
+          <li><i class="fas fa-sun"></i> <strong>Айғақ №1 – жарық:</strong> №2 көлеңкеде, фотосинтез баяу.</li>
+          <li><i class="fas fa-tint"></i> <strong>Айғақ №2 – су:</strong> №2 топырағы құрғақ, су тапшылығы өсуді тежейді.</li>
+          <li><i class="fas fa-leaf"></i> <strong>Айғақ №3 – сыртқы белгі:</strong> сарғаю, кішірею – жарық пен су жетіспегендегі типтік симптом.</li>
+        </ul>
+        <div class="feedback"><i class="fas fa-gavel"></i> <strong>Салдарлық байланыс:</strong> Жарықтың аздығы + ылғалдың жетіспеуі = өсімдіктің нашарлауы. Екі фактор бірге әсер етеді.</div>
+      `;
+    } 
+    else if (step === 4) {
+      stepDisplayDiv.innerHTML = `
+        <i class="fas fa-clipboard-list"></i> <strong>4-қадам: Тергеу есебі – Қорытынды</strong>
+        <p><strong>Зерттеу сұрағы:</strong> «Өсімдіктің өсуіне жарық пен судың әсері қандай?»</p>
+        <div class="investigation-box">
+          <p>✨ <strong>Ғылыми қорытынды:</strong> Өсімдіктің толыққанды өсуі үшін <strong>жарық (фотосинтез)</strong> және <strong>су (минералды заттардың тасымалы)</strong> қажет. №2 өсімдік екі фактордан да айырылған, сондықтан солғын.</p>
+          <p><i class="fas fa-microscope"></i> Эко детективтердің шешімі: №2 өсімдікті жарыққа қойып, үнемі суару керек.</p>
+        </div>
+        <textarea id="investigatorReport" rows="3" placeholder="Өз қорытындыңызды жазыңыз (мысалы: Менің тергеуім бойынша өсімдікке жарық пен су қажет...)" style="width:100%; border-radius:1rem; padding:0.7rem; border:1px solid #b3d9a0;"></textarea>
+        <button id="submitReportBtn" class="btn btn-primary" style="margin-top:10px;"><i class="fas fa-file-signature"></i> Қорытындыны тексеру</button>
+        <div id="reportResult"></div>
+      `;
+      const submitBtn = document.getElementById('submitReportBtn');
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const txt = document.getElementById('investigatorReport').value.toLowerCase();
+          let msg = '';
+          if (txt.includes('жарық') && txt.includes('су') || (txt.includes('сәуле') && txt.includes('ылғал'))) {
+            msg = '<div class="feedback"><i class="fas fa-trophy"></i> Тамаша! Сіз нақты дәлелдерге сүйеніп, ғылыми қорытынды жасадыңыз. Эко детектив дипломы сіздікі!</div>';
+          } else if (txt.length > 15) {
+            msg = '<div class="feedback"><i class="fas fa-leaf"></i> Жақсы! Қорытындыңызды жарық пен су факторларын нақты айтумен толықтырыңыз.</div>';
+          } else {
+            msg = '<div class="feedback"><i class="fas fa-question-circle"></i> Ұсыныс: «Өсімдіктің нашар өсуіне жарық және су жетіспеушілігі әсер етті» деген қорытынды жасаңыз.</div>';
+          }
+          document.getElementById('reportResult').innerHTML = msg;
+        });
+      }
+    }
+  }
+
+  let curStep = 1;
+  renderStep(curStep);
+
+  document.getElementById('step1Btn')?.addEventListener('click', () => { curStep = 1; renderStep(1); });
+  document.getElementById('step2Btn')?.addEventListener('click', () => { curStep = 2; renderStep(2); });
+  document.getElementById('step3Btn')?.addEventListener('click', () => { curStep = 3; renderStep(3); });
+  document.getElementById('step4Btn')?.addEventListener('click', () => { curStep = 4; renderStep(4); });
+</script>
+</body>
+</html>
